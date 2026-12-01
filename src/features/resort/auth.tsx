@@ -6,6 +6,20 @@ import { useQueryClient } from "@tanstack/react-query";
 import { Button } from "@/components/ui/button";
 import { Palmtree, ArrowLeft, LoaderCircle } from "lucide-react";
 import { toast } from "sonner";
+
+function friendlyError(e: Error): string {
+  const msg = e.message.toLowerCase();
+  if (msg.includes("invalid login credentials")) {
+    return "Incorrect email or password. Please try again.";
+  }
+  if (msg.includes("email not confirmed")) {
+    return "Please confirm your email address before signing in. Check your inbox.";
+  }
+  if (msg.includes("user already registered")) {
+    return "An account with this email already exists. Try signing in instead.";
+  }
+  return e.message;
+}
 const AuthContext = createContext<{ user: User | null; loading: boolean }>({
   user: null,
   loading: true,
@@ -60,7 +74,12 @@ export function AuthPage({ recovery = false }: { recovery?: boolean }) {
     const f = new FormData(e.currentTarget);
     const email = String(f.get("email") ?? "");
     const password = String(f.get("password") ?? "");
+    const confirmPassword = String(f.get("confirmPassword") ?? "");
     try {
+      // Validate confirm password on signup
+      if (mode === "signup" && password !== confirmPassword) {
+        throw new Error("Passwords do not match. Please try again.");
+      }
       if (recovery) {
         if (!validRecovery) throw new Error("Open the password reset link from your email.");
         const { error } = await supabase.auth.updateUser({ password });
@@ -83,16 +102,21 @@ export function AuthPage({ recovery = false }: { recovery?: boolean }) {
           },
         });
         if (error) throw error;
-        // Sign up complete - navigate to dashboard immediately
-        toast.success("Account created successfully");
-        await router.navigate({ to: "/" });
+        if (data.session) {
+          // Auto-confirm is on — log in immediately
+          toast.success("Account created successfully");
+          await router.navigate({ to: "/" });
+        } else {
+          // Email confirmation required
+          setMessage("Account created! Check your email and click the confirmation link before signing in.");
+        }
       } else {
         const { error } = await supabase.auth.signInWithPassword({ email, password });
         if (error) throw error;
         await router.navigate({ to: "/" });
       }
     } catch (e) {
-      setMessage(e instanceof Error ? e.message : "Unable to sign in");
+      setMessage(e instanceof Error ? friendlyError(e) : "Unable to sign in");
     } finally {
       setBusy(false);
     }
@@ -133,6 +157,18 @@ export function AuthPage({ recovery = false }: { recovery?: boolean }) {
                 minLength={8}
                 required
                 autoComplete={mode === "signup" || recovery ? "new-password" : "current-password"}
+              />
+            </label>
+          )}
+          {mode === "signup" && !recovery && (
+            <label className="field">
+              Confirm password
+              <input
+                name="confirmPassword"
+                type="password"
+                minLength={8}
+                required
+                autoComplete="new-password"
               />
             </label>
           )}
