@@ -1,0 +1,70 @@
+<svg width="800" height="200" viewBox="0 0 800 200" xmlns="http://www.w3.org/2000/svg">
+  <!-- Background gradient -->
+  <defs>
+    <linearGradient id="skyGradient" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#87CEEB;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#E0F6FF;stop-opacity:1" />
+    </linearGradient>
+    <linearGradient id="mountainGradient" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#2D5016;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#4A7C2C;stop-opacity:1" />
+    </linearGradient>
+  </defs>
+  
+  <!-- Sky background -->
+  <rect width="800" height="200" fill="url(#skyGradient)"/>
+  
+  <!-- Mountains in background -->
+  <path d="M 0 120 L 150 60 L 300 120 L 450 50 L 600 120 L 800 80 L 800 200 L 0 200 Z" 
+        fill="url(#mountainGradient)" opacity="0.3"/>
+  
+  <!-- Main mountains -->
+  <path d="M 0 140 L 200 80 L 400 140 L 600 70 L 800 140 L 800 200 L 0 200 Z" 
+        fill="url(#mountainGradient)"/>
+  
+  <!-- Palm trees -->
+  <g transform="translate(100, 120)">
+    <!-- Palm trunk -->
+    <rect x="-4" y="0" width="8" height="80" fill="#8B6F47" rx="2"/>
+    <!-- Palm leaves -->
+    <ellipse cx="0" cy="-10" rx="40" ry="15" fill="#228B22" transform="rotate(-30 0 0)"/>
+    <ellipse cx="0" cy="-10" rx="40" ry="15" fill="#228B22" transform="rotate(30 0 0)"/>
+    <ellipse cx="0" cy="-15" rx="45" ry="15" fill="#2E7D32"/>
+  </g>
+  
+  <g transform="translate(700, 130)">
+    <!-- Palm trunk -->
+    <rect x="-4" y="0" width="8" height="70" fill="#8B6F47" rx="2"/>
+    <!-- Palm leaves -->
+    <ellipse cx="0" cy="-10" rx="35" ry="12" fill="#228B22" transform="rotate(-25 0 0)"/>
+    <ellipse cx="0" cy="-10" rx="35" ry="12" fill="#228B22" transform="rotate(25 0 0)"/>
+    <ellipse cx="0" cy="-15" rx="40" ry="12" fill="#2E7D32"/>
+  </g>
+  
+  <!-- Resort buildings/villas -->
+  <g transform="translate(300, 120)">
+    <!-- Villa 1 -->
+    <rect x="0" y="30" width="60" height="50" fill="#FFF8DC" stroke="#D4A373" stroke-width="2"/>
+    <polygon points="0,30 30,10 60,30" fill="#8B4513"/>
+    <rect x="15" y="50" width="15" height="20" fill="#6B4423"/>
+    <rect x="40" y="45" width="12" height="12" fill="#87CEEB"/>
+  </g>
+  
+  <g transform="translate(400, 125)">
+    <!-- Villa 2 -->
+    <rect x="0" y="30" width="55" height="45" fill="#FFF8DC" stroke="#D4A373" stroke-width="2"/>
+    <polygon points="0,30 27.5,12 55,30" fill="#8B4513"/>
+    <rect x="12" y="48" width="14" height="18" fill="#6B4423"/>
+    <rect x="35" y="43" width="12" height="12" fill="#87CEEB"/>
+  </g>
+  
+  <!-- Sun -->
+  <circle cx="700" cy="40" r="25" fill="#FFD700" opacity="0.9"/>
+  <circle cx="700" cy="40" r="30" fill="#FFD700" opacity="0.3"/>
+  
+  <!-- Some clouds -->
+  <ellipse cx="150" cy="30" rx="30" ry="15" fill="white" opacity="0.7"/>
+  <ellipse cx="170" cy="30" rx="25" ry="12" fill="white" opacity="0.7"/>
+  <ellipse cx="500" cy="45" rx="35" ry="18" fill="white" opacity="0.6"/>
+  <ellipse cx="525" cy="45" rx="30" ry="15" fill="white" opacity="0.6"/>
+</svg>
